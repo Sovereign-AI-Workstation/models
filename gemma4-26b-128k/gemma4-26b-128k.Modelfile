@@ -1,0 +1,7 @@
+# DRAFT. Derived from the existing 64k model; weights, projector and draft
+# model are reused from /srv/models (no copy). Native context is 262144.
+FROM gemma4-26b-64k:latest
+
+PARAMETER num_ctx 131072
+# No num_thread: ollama-cpu is pinned (AllowedCPUs) to six physical cores
+# and Ollama sizes threads from that. Setting 12 would oversubscribe.
